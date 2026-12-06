@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA226163.conjecture"
+  ],
+  "definition_names": [
+    "OeisA226163.legendreMatrix",
+    "OeisA226163.a"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

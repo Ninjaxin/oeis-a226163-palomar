@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A226163: vanishing criterion for determinants of Legendre symbol matrices with factorial shifts"
+  description: >-
+    Formalization and complete Lean 4 proof of Zhi-Wei Sun's conjecture on OEIS A226163.
+    For every n >= 2, letting p = p_n be the n-th prime, m = (p - 1) / 2, and C = m!,
+    we prove that the determinant a(n) of the m x m matrix with (i, j)-entry equal to
+    the Legendre/Jacobi symbol ((i^2 - C * j) / p) (1 <= i, j <= m) vanishes if and only
+    if p = 3 (mod 4).
+  authors:
+    - "Ninjaxin"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ninjaxin"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A15", "11C20"]
+
+sources:
+  - title: "OEIS A226163: Determinant of the (p_n-1)/2-by-(p_n-1)/2 matrix with (i,j)-entry Legendre(i^2 - ((p_n-1)/2)! * j, p_n)"
+    contributors:
+      - name: "Zhi-Wei Sun"
+        role: "problem-proposer"
+    id: "https://oeis.org/A226163"
+    type: "web page"
+    location: "https://oeis.org/A226163"
+    relationship: "formalizes"
+    note: >-
+      Source of the sequence a(n) and the vanishing criterion conjecture a(n) = 0 iff
+      p_n = 3 (mod 4) stated in Challenge.lean and proved in Solution.lean (proposed
+      Aug 13 2013).
+    license: "CC BY-SA 4.0"
+    author_endorsement: "not-contacted"
+  - title: "OEIS Open: How many conjectures can language models turn into theorems?"
+    authors:
+      - "Tom Adamczewski"
+    id: "arXiv:2608.11941"
+    type: "paper"
+    location: "https://arxiv.org/abs/2608.11941"
+    relationship: "independently-proves"
+    note: >-
+      Independently resolved the OEIS A226163 conjecture in the OEIS Open benchmark.
+      The proof in Solution.lean was derived independently without consulting the proof
+      in arXiv:2608.11941, combining a Vandermonde factorization modulo p (for p = 1 mod 4)
+      with Mordell's congruence and a polynomial perturbation of commuting skew-symmetric
+      and symmetric quadratic-character matrices (for p = 3 mod 4).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/OEIS/226163.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions legendreMatrix, a and the theorem statement conjecture in
+      Challenge.lean are copied verbatim from formal-conjectures (Apache-2.0), where
+      conjecture is stated with sorry.
+
+status:
+  scope: >-
+    Formalizes and proves Zhi-Wei Sun's full conjecture on OEIS A226163 as stated in
+    google-deepmind/formal-conjectures: for every n >= 2, a n = 0 iff
+    Nat.nth Nat.Prime (n - 1) % 4 = 3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent derived and wrote the Lean 4 proof,
+        ported it to a standalone Lean v4.35.0 Palomar repository, and verified it with
+        lake build (--wfail), unused-variable/unused-tactic linters, #print axioms, and
+        lake comparator; the human author directed the workflow and reviewed the
+        statements and proof walkthrough.
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive pair-programming workflow starting from the verbatim formal-conjectures
+        statement, verifying the proof with strict compiler flags and standard-axiom
+        checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author directed an AI coding agent to select an unclaimed problem from
+    formal-conjectures, preserve the target statement verbatim, verify with standard
+    axioms only, and package it for Palomar submission.
+
+fidelity:
+  divergences: >-
+    None known. All definitions (legendreMatrix, a) and the theorem statement (conjecture)
+    in Challenge.lean and Solution.lean match FormalConjectures/OEIS/226163.lean in
+    google-deepmind/formal-conjectures at commit e1528c85e79cbeb98f16943eeef9079c068c79e7
+    verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build, unused-variable and unused-tactic
+    linters, #print axioms (only propext, Classical.choice, Quot.sound), and lake
+    comparator (Lean, NanoDa, and con-ron kernels). No independent human peer review
+    beyond the author's inspection.
+
+alignment:
+  namespace: "OeisA226163"
+  statements:
+    - source: "OEIS A226163 Conjecture (Zhi-Wei Sun, Aug 13 2013)"
+      lean: "OeisA226163.conjecture"
+      module: "Challenge"
+      status: "proved"
+      note: "For all n >= 2, a n = 0 iff Nat.nth Nat.Prime (n - 1) % 4 = 3."
+
+acknowledgements: >-
+  Mathlib; Google DeepMind formal-conjectures for the Lean 4 problem statement;
+  OEIS (Zhi-Wei Sun) for proposing A226163 and its conjecture; the Palomar Registry
+  and Lean Comparator tooling.
